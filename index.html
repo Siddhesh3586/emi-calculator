@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI Dost — Loan ka hisaab, bina headache</title>
+<meta name="description" content="Free EMI calculator for home, car, personal and education loans. See your monthly EMI, total interest, full amortization schedule, prepayment savings and affordability — instantly, no sign-up.">
+<meta name="theme-color" content="#0f3d33">
+<meta property="og:title" content="EMI Dost — Loan ka hisaab, bina headache">
+<meta property="og:description" content="EMI, total interest, amortization schedule, prepayment savings and loan comparison — one calm page, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siddhesh3586.github.io/emi-calculator/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f3d33'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e9dcc0' stroke-width='7' stroke-dasharray='72 35' stroke-linecap='round' transform='rotate(-90 32 32)'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23d9a441'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="EMI Dost home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="80 40" stroke-linecap="round" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="5" fill="#d9a441"/></svg>
+    </span>
+    <span>EMI <em>Dost</em></span>
+  </a>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Dark / light">◐</button>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="eyebrow">Home · Car · Personal · Education</p>
+    <h1>Loan ka hisaab,<br><span class="hl">bina headache.</span></h1>
+    <p class="sub">Slide karo, sach dekho. Your EMI, the interest hiding inside it, and exactly how much a little extra every month can save you — before you sign anything.</p>
+    <div class="presets" role="group" aria-label="Loan type presets">
+      <button type="button" class="preset active" data-preset="home">🏠 Home loan</button>
+      <button type="button" class="preset" data-preset="car">🚗 Car loan</button>
+      <button type="button" class="preset" data-preset="personal">💳 Personal</button>
+      <button type="button" class="preset" data-preset="education">🎓 Education</button>
+    </div>
+    <p class="preset-note" id="presetNote">Indicative starting point — always enter the exact rate your bank offered.</p>
+  </section>
+
+  <section class="layout">
+    <!-- INPUTS -->
+    <div class="card inputs reveal" aria-label="Loan details">
+      <h2>Your loan</h2>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="amountNum">Loan amount</label>
+          <span class="money-input"><span aria-hidden="true">₹</span><input id="amountNum" type="number" inputmode="numeric" min="10000" max="50000000" step="5000" value="5000000" aria-label="Loan amount in rupees"></span>
+        </div>
+        <input id="amountRange" type="range" min="10000" max="20000000" step="5000" value="5000000" aria-label="Loan amount slider">
+        <div class="scale"><span>₹10k</span><span class="amount-words" id="amountWords">₹50 lakh</span><span>₹2 Cr</span></div>
+        <div class="chips" data-target="amount">
+          <button type="button" data-val="500000">5 L</button><button type="button" data-val="1000000">10 L</button><button type="button" data-val="2500000">25 L</button><button type="button" data-val="5000000">50 L</button><button type="button" data-val="10000000">1 Cr</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="rateNum">Interest rate <span class="per">per year</span></label>
+          <span class="money-input"><input id="rateNum" type="number" inputmode="decimal" min="0" max="36" step="0.05" value="8.5" aria-label="Interest rate percent per year"><span aria-hidden="true">%</span></span>
+        </div>
+        <input id="rateRange" type="range" min="5" max="24" step="0.05" value="8.5" aria-label="Interest rate slider">
+        <div class="scale"><span>5%</span><span id="rateHint">Typical home-loan zone</span><span>24%</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="tenureNum">Tenure</label>
+          <span class="money-input"><input id="tenureNum" type="number" inputmode="numeric" min="1" max="30" step="1" value="20" aria-label="Tenure in years"><span aria-hidden="true">yrs</span></span>
+        </div>
+        <input id="tenureRange" type="range" min="1" max="30" step="1" value="20" aria-label="Tenure in years slider">
+        <div class="scale"><span>1 yr</span><span id="tenureWords">240 monthly EMIs</span><span>30 yrs</span></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field half">
+          <label class="mini-label" for="startDate">First EMI month</label>
+          <input id="startDate" class="text-input" type="month">
+        </div>
+        <div class="field half">
+          <label class="mini-label" for="incomeNum">Monthly income <span class="per">(optional)</span></label>
+          <span class="money-input full"><span aria-hidden="true">₹</span><input id="incomeNum" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. 120000" aria-label="Monthly income in rupees"></span>
+        </div>
+      </div>
+
+      <div class="afford" id="affordBox" hidden>
+        <div class="afford-head"><span>EMI vs income</span><b id="affordPct">—</b></div>
+        <div class="afford-track" aria-hidden="true"><div class="afford-fill" id="affordFill"></div><span class="afford-mark" style="left:40%"></span></div>
+        <p id="affordMsg"></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card result reveal" aria-label="Your EMI result">
+      <p class="result-label">Your monthly EMI</p>
+      <p class="emi" aria-live="polite"><span class="emi-cur">₹</span><span id="emiValue">0</span></p>
+      <p class="payoff" id="payoffLine">—</p>
+
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 180 180" role="img" aria-label="Principal versus interest split">
+          <circle class="donut-bg" cx="90" cy="90" r="74"></circle>
+          <circle class="donut-principal" id="donutPrincipal" cx="90" cy="90" r="74"></circle>
+          <circle class="donut-interest" id="donutInterest" cx="90" cy="90" r="74"></circle>
+        </svg>
+        <div class="donut-center"><b id="interestShare">—</b><span>of every payment<br>is interest</span></div>
+      </div>
+
+      <ul class="legend">
+        <li><span class="dot principal"></span>Principal <b id="principalTotal">—</b></li>
+        <li><span class="dot interest"></span>Total interest <b id="interestTotal">—</b></li>
+        <li class="total"><span class="dot total-dot"></span>You repay in all <b id="payableTotal">—</b></li>
+      </ul>
+
+      <p class="insight" id="insight">—</p>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="copyBtn">Copy summary</button>
+        <button type="button" class="btn ghost" id="saveBtn">Save scenario</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREPAYMENT -->
+  <section class="card section reveal" aria-label="Prepayment simulator">
+    <div class="section-head">
+      <div>
+        <h2>Thoda extra, bohot bachat</h2>
+        <p class="section-note">Pay a little over your EMI and watch the loan shrink. Extra goes straight to principal.</p>
+      </div>
+      <span class="badge-save" id="saveBadge" hidden></span>
+    </div>
+    <div class="prepay-grid">
+      <div class="field">
+        <div class="field-head">
+          <label for="extraNum">Extra every month</label>
+          <span class="money-input"><span aria-hidden="true">₹</span><input id="extraNum" type="number" inputmode="numeric" min="0" step="500" value="5000" aria-label="Extra payment every month in rupees"></span>
+        </div>
+        <input id="extraRange" type="range" min="0" max="50000" step="500" value="5000" aria-label="Extra monthly payment slider">
+        <div class="scale"><span>₹0</span><span id="extraHint"></span><span>₹50k</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label for="lumpNum">One-time lump sum</label>
+          <span class="money-input"><span aria-hidden="true">₹</span><input id="lumpNum" type="number" inputmode="numeric" min="0" step="10000" value="0" aria-label="One-time lump sum prepayment in rupees"></span>
+        </div>
+        <div class="field-row lump-row">
+          <label class="mini-label" for="lumpMonth">in month</label>
+          <input id="lumpMonth" class="text-input small" type="number" inputmode="numeric" min="1" max="360" step="1" value="12" aria-label="Month of lump sum prepayment">
+          <span class="per">of the loan</span>
+        </div>
+        <p class="hint">Bonus, FD maturity, that one good month — drop it in and see.</p>
+      </div>
+    </div>
+    <div class="stat-row" id="prepayStats">
+      <div class="stat"><b id="savedInterest">—</b><span>interest saved</span></div>
+      <div class="stat"><b id="savedTime">—</b><span>loan ends earlier</span></div>
+      <div class="stat"><b id="newPayoff">—</b><span>new payoff date</span></div>
+    </div>
+    <div class="compare-bars" aria-hidden="true">
+      <div class="bar-row"><span>Without extra</span><div class="bar-track"><div class="bar-fill plain" id="barPlain"></div></div><b id="barPlainVal"></b></div>
+      <div class="bar-row"><span>With extra</span><div class="bar-track"><div class="bar-fill smart" id="barSmart"></div></div><b id="barSmartVal"></b></div>
+    </div>
+    <p class="fineprint">Most banks allow part-prepayment on floating-rate loans without charges — confirm your loan's terms before paying.</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="card section reveal" aria-label="Compare two loan offers">
+    <h2>Do offers, ek winner</h2>
+    <p class="section-note">Bank B quoted something different? Put it here — same loan amount, your current setup is Offer A.</p>
+    <div class="compare-grid">
+      <div class="offer a">
+        <h3>Offer A <span>your sliders above</span></h3>
+        <p class="offer-emi" id="offerAEmi">—</p>
+        <ul><li>Rate <b id="offerARate">—</b></li><li>Tenure <b id="offerATenure">—</b></li><li>Total interest <b id="offerAInterest">—</b></li></ul>
+      </div>
+      <div class="vs" aria-hidden="true">vs</div>
+      <div class="offer b">
+        <h3>Offer B <span>type it in</span></h3>
+        <div class="field-row">
+          <div class="field half"><label class="mini-label" for="rateB">Rate % / yr</label><input id="rateB" class="text-input" type="number" inputmode="decimal" min="0" max="36" step="0.05" value="9.1"></div>
+          <div class="field half"><label class="mini-label" for="tenureB">Tenure yrs</label><input id="tenureB" class="text-input" type="number" inputmode="numeric" min="1" max="30" step="1" value="20"></div>
+        </div>
+        <p class="offer-emi" id="offerBEmi">—</p>
+        <ul><li>Total interest <b id="offerBInterest">—</b></li></ul>
+      </div>
+    </div>
+    <p class="verdict" id="verdict" aria-live="polite">—</p>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="card section reveal" aria-label="Amortization schedule">
+    <div class="section-head">
+      <div>
+        <h2>Har saal ka hisaab</h2>
+        <p class="section-note">Early EMIs are mostly interest; later ones mostly principal. That's the whole game.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Schedule view">
+        <button type="button" class="seg-btn active" data-view="yearly">Yearly</button>
+        <button type="button" class="seg-btn" data-view="monthly">Monthly</button>
+      </div>
+    </div>
+
+    <div class="balance-chart" id="balanceChart" aria-hidden="true"></div>
+    <p class="chart-caption" id="chartCaption"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th id="thPeriod">Year</th><th>Principal</th><th>Interest</th><th>Balance left</th></tr></thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+    <div class="actions left">
+      <button type="button" class="btn ghost" id="showAllBtn" hidden>Show all months</button>
+      <button type="button" class="btn ghost" id="csvBtn">Download CSV</button>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section class="card section reveal" aria-label="Saved scenarios">
+    <h2>Saved scenarios</h2>
+    <p class="section-note">Kept only in this browser — no account, nothing uploaded.</p>
+    <div id="savedList" class="saved-list"></div>
+    <div class="empty" id="savedEmpty">
+      <span class="empty-icon" aria-hidden="true">🗂️</span>
+      <p><b>Nothing saved yet.</b><br>Set up a loan you like and tap “Save scenario” — compare banks later, side by side.</p>
+    </div>
+  </section>
+
+  <section class="faq reveal" aria-label="Quick questions">
+    <h2>Sign karne se pehle</h2>
+    <details><summary>EMI formula kya hai?</summary><p>EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), where P is the loan amount, r the monthly rate (annual ÷ 12 ÷ 100) and n the number of months. This page uses exactly that — no hidden rounding tricks.</p></details>
+    <details><summary>Longer tenure = smaller EMI. Good idea?</summary><p>Smaller EMI, yes — but much more total interest. Drag the tenure slider and watch “total interest” move. A common sweet spot: the shortest tenure whose EMI still fits comfortably in your income.</p></details>
+    <details><summary>Prepay karu ya invest?</summary><p>Prepaying earns you a guaranteed return equal to your loan rate (say 8.5%). If a safe investment can't reliably beat that after tax, prepaying usually wins. Keep an emergency fund first, though.</p></details>
+    <details><summary>Are these bank rates?</summary><p>No — presets are indicative starting points, not live bank offers. Always type in the exact rate and tenure from your sanction letter.</p></details>
+  </section>
+
+  <footer>
+    <p>EMI Dost · Estimates only, not financial advice. Your numbers never leave this browser.</p>
+    <p><a href="https://siddhesh3586.github.io/">More live projects by Siddhesh →</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -341,7 +341,7 @@
     if (!lastResult) return;
     var s = lastResult.state, b = lastResult.base;
     var text =
-      "EMI Dost summary\n" +
+      "EMI Planner summary\n" +
       "Loan: " + fmt(s.amount) + " at " + s.rate + "% for " + durationLabel(s.years * 12) + "\n" +
       "Monthly EMI: " + fmt(b.emi) + "\n" +
       "Total interest: " + fmt(b.totalInterest) + "\n" +

@@ -1,4 +1,4 @@
-# EMI Dost — Loan ka hisaab, bina headache
+# EMI Planner — Loan ka hisaab, bina headache
 
 A free, mobile-first EMI calculator for home, car, personal and education loans.
 No sign-up, no uploads — everything runs in your browser.

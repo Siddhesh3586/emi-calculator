@@ -1,149 +1,101 @@
-/* GSAP Enhance — shared premium animation layer for Siddhesh's sites.
-   Safe by design:
-   - No GSAP (CDN fail / offline)  -> does nothing, site works as before.
-   - prefers-reduced-motion        -> does nothing.
-   - Never hides content via CSS; initial states are set by GSAP only.
-   - Transform/opacity only. No scroll-jacking, no pinning, no blur/filter.
-   - Never animates canvas, editors, inputs, video/ASCII stages, app screens,
-     or elements the site's own .reveal system already handles.
-   - Idempotent: a second run is a no-op. */
+/* UNIQUE ANIMATION: Bank Passbook — cover opens (page-turn from the bound
+   left edge), pages settle in, the EMI lands like a bank stamp.
+   Safe: no-op without GSAP / reduced-motion, never hides content in CSS,
+   transform/opacity only, all inline props cleared afterwards. */
 (function () {
   "use strict";
-  if (typeof window === "undefined") return;
-  if (window.__gsapEnhanceDone) return;
-  window.__gsapEnhanceDone = true;
-
+  if (window.__uniqueAnimDone) return;
+  window.__uniqueAnimDone = true;
   var gsap = window.gsap;
-  if (!gsap) return; // CDN failed: leave the page exactly as it was.
+  if (!gsap) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   var hasST = typeof window.ScrollTrigger !== "undefined";
   if (hasST) gsap.registerPlugin(window.ScrollTrigger);
 
-  var fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-
-  /* Elements we must never touch: app stages, canvases, editors, inputs,
-     inactive SPA views/screens, dialogs, and the site's own .reveal items. */
-  var EXCLUDE =
-    "canvas, textarea, input, select, [contenteditable], [hidden], " +
-    ".studio, .stage, .stage-wrap, .controls, .editor, .code-editor, " +
-    ".screen, .view, .sheet, .modal, .auth-sheet, dialog, .reveal";
-
-  function excluded(el) {
-    return !el || (el.closest && el.closest(EXCLUDE));
-  }
-  function pick(sel, root) {
-    var list = (root || document).querySelectorAll(sel);
-    var out = [];
-    for (var i = 0; i < list.length; i++) if (!excluded(list[i])) out.push(list[i]);
-    return out;
-  }
   function visible(el) {
     var r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   }
+  var CLEAR = "transform,opacity,visibility,transformOrigin";
 
   function run() {
-    /* ---------- 1. Header / nav entrance ---------- */
-    var header = document.querySelector("header");
+    /* top spine strip drops in flat, like the book being set on the desk */
+    var header = document.querySelector(".topbar,header");
     if (header && visible(header)) {
-      gsap.from(header, { y: -18, autoAlpha: 0, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity,visibility" });
+      gsap.from(header, { y: -14, autoAlpha: 0, duration: 0.45, ease: "power2.out", clearProps: CLEAR });
     }
 
-    /* ---------- 2. Hero entrance ----------
-       Active SPA view/screen heroes are allowed (PyForge home, VIRALCUT home);
-       inactive ones stay untouched. */
-    var hero = document.querySelector(".hero") ||
-      document.querySelector(".view.is-active .hero, .screen.active .hero") ||
-      document.querySelector(".view.is-active, .screen.active");
-    if (hero) {
-      var bits = [];
-      var h1 = hero.querySelector("h1");
-      if (h1 && !h1.classList.contains("reveal")) bits.push(h1);
-      var subs = hero.querySelectorAll(":scope > p, .hero-sub, .subtitle, .lede, .tagline");
-      for (var i = 0; i < subs.length && bits.length < 4; i++) {
-        if (!subs[i].classList.contains("reveal")) bits.push(subs[i]);
-      }
-      var ctas = hero.querySelectorAll(".hero-cta, .cta-row, .hero-actions, .btn-row");
-      for (var j = 0; j < ctas.length && bits.length < 6; j++) {
-        if (!ctas[j].classList.contains("reveal")) bits.push(ctas[j]);
-      }
-      bits = bits.filter(visible);
+    /* hero = passbook cover opening from its bound (left) edge */
+    var hero = document.querySelector(".hero");
+    if (hero && visible(hero)) {
+      gsap.from(hero, {
+        rotationY: -9, x: -16, autoAlpha: 0,
+        transformOrigin: "left center", transformPerspective: 1100,
+        duration: 0.85, ease: "power3.out", clearProps: CLEAR
+      });
+      var bits = [].slice.call(
+        hero.querySelectorAll(".eyebrow,h1,.sub,.presets,.preset-note")
+      ).filter(visible);
       if (bits.length) {
         gsap.from(bits, {
-          y: 28, autoAlpha: 0, duration: 0.85, stagger: 0.1,
-          ease: "power3.out", delay: 0.08, clearProps: "transform,opacity,visibility"
+          y: 12, autoAlpha: 0, duration: 0.55, stagger: 0.09,
+          delay: 0.18, ease: "power2.out", clearProps: CLEAR
         });
       }
     }
 
-    /* ---------- 3. Scroll reveals (sections' headings + cards) ----------
-       Skips .reveal (site's own system) and all excluded zones.
-       once:true, transform/opacity only — zero ongoing cost after entry. */
-    if (hasST) {
-      var targets = pick(
-        "main section > h2, .section-head, .card, .panel, .tile, " +
-        ".feature-card, .price-card, .pricing-card, .stat, .skill-tile"
-      ).filter(function (el) {
-        return visible(el) && !(hero && hero.contains(el));
+    /* the EMI amount stamps down: oversized + askew, thuds into place.
+       CSS keeps its final -1.3deg tilt once inline props clear. */
+    var emi = document.querySelector(".emi");
+    if (emi && visible(emi)) {
+      gsap.fromTo(emi,
+        { scale: 1.55, rotation: -6, autoAlpha: 0 },
+        { scale: 1, rotation: -1.3, autoAlpha: 1, duration: 0.38, delay: 0.55,
+          ease: "power4.in", clearProps: CLEAR });
+    }
+
+    /* preset tabs / buttons get a small stamp-press on tap */
+    [].slice.call(document.querySelectorAll(".preset,.btn,.seg-btn,.chips button")).forEach(function (el) {
+      el.addEventListener("click", function () {
+        gsap.fromTo(el, { scale: 0.93 }, { scale: 1, duration: 0.32, ease: "back.out(2.2)", clearProps: CLEAR });
       });
-      /* De-dupe nested matches (a .panel inside a .card etc.). */
-      targets = targets.filter(function (el, idx) {
-        return !targets.some(function (other, j) { return j !== idx && other.contains(el); });
+    });
+
+    /* each page (card / faq) turns in from the bound edge on scroll */
+    if (hasST) {
+      var targets = [].slice.call(
+        document.querySelectorAll(".card,.faq details")
+      ).filter(function (el) {
+        return visible(el) && !(hero && hero.contains(el)) &&
+               !el.closest("[hidden],.modal,.sheet,dialog");
+      });
+      targets = targets.filter(function (el, i) {
+        return !targets.some(function (o, j) { return j !== i && o.contains(el); });
       });
       if (targets.length) {
-        gsap.set(targets, { y: 26, autoAlpha: 0 });
+        gsap.set(targets, {
+          rotationY: -6, x: -20, autoAlpha: 0,
+          transformOrigin: "left center", transformPerspective: 1100
+        });
         window.ScrollTrigger.batch(targets, {
-          start: "top 92%",
-          once: true,
+          start: "top 94%", once: true,
           onEnter: function (batch) {
             gsap.to(batch, {
-              y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.07,
-              ease: "power3.out", overwrite: true,
-              clearProps: "transform,opacity,visibility"
+              rotationY: 0, x: 0, autoAlpha: 1, duration: 0.7,
+              stagger: 0.1, ease: "power3.out", overwrite: true, clearProps: CLEAR
             });
           }
         });
-        /* Safety net: anything still hidden after 4s (e.g. layout shift)
-           is force-shown. Content must never stay invisible. */
+        /* safety net: nothing may stay hidden if a trigger never fires */
         setTimeout(function () {
           targets.forEach(function (el) {
-            if (gsap.getProperty(el, "opacity") === 0) {
-              gsap.set(el, { clearProps: "transform,opacity,visibility" });
-            }
+            if (gsap.getProperty(el, "opacity") === 0) gsap.set(el, { clearProps: CLEAR });
           });
-        }, 4000);
+        }, 3500);
       }
-
-      /* ---------- 4. Subtle parallax on decorative glows ---------- */
-      var orbs = pick(".orb, .glow, .blob, .hero-glow, .bg-glow").filter(visible);
-      orbs.slice(0, 4).forEach(function (orb) {
-        gsap.to(orb, {
-          yPercent: 18, ease: "none",
-          scrollTrigger: { trigger: orb.parentElement || document.body, start: "top bottom", end: "bottom top", scrub: 0.6 }
-        });
-      });
-    }
-
-    /* ---------- 5. Magnetic primary buttons (desktop only) ---------- */
-    if (fine) {
-      var btns = pick(".btn-primary, .cta-primary, a.btn, button.btn").filter(visible).slice(0, 10);
-      btns.forEach(function (btn) {
-        var xTo = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3.out" });
-        var yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3.out" });
-        btn.addEventListener("pointermove", function (e) {
-          var r = btn.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.18);
-          yTo((e.clientY - r.top - r.height / 2) * 0.28);
-        });
-        btn.addEventListener("pointerleave", function () { xTo(0); yTo(0); });
-      });
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run);
-  } else {
-    run();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
 })();

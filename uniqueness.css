@@ -1,0 +1,278 @@
+/* ============================================================
+   UNIQUE IDENTITY — "Bank Passbook"
+   Deep-green passbook cover (gold-embossed) opening onto square,
+   perforated cream pages; the EMI is a red-ink bank stamp and the
+   amortisation table prints like passbook entries in mono type.
+   Override layer only: no features, IDs, keys or content changed.
+   ============================================================ */
+:root{
+  --pb-cover:#0b3d2c;          /* passbook cover green */
+  --pb-cover-deep:#072a1e;
+  --pb-gold:#d9b45c;           /* embossed gold foil */
+  --pb-gold-soft:#f0d48a;
+  --pb-page:#fdfaf0;           /* passbook page cream */
+  --pb-desk:#dde2d2;           /* desk the book sits on */
+  --pb-ink:#1c2b22;
+  --pb-stamp:#9c2b2e;          /* red bank-stamp ink */
+  --pb-rule:#c9c2a4;
+  --paper:var(--pb-desk);
+  --card:var(--pb-page);
+  --ink:var(--pb-ink);
+  --muted:#5d6a5c;
+  --line:var(--pb-rule);
+  --pine:var(--pb-cover);
+  --pine-2:#14614a;
+  --brass:#a87f24;
+  --brass-soft:#f1e6c4;
+  --clay:var(--pb-stamp);
+  --sage:#7fa08a;
+  --radius:4px;                /* square passbook corners, no pill cards */
+  --shadow:0 1px 0 rgba(7,42,30,.14),0 14px 28px -18px rgba(7,42,30,.45);
+}
+body.dark{
+  --pb-cover:#0a3527;
+  --pb-cover-deep:#051f16;
+  --pb-page:#16241c;
+  --pb-desk:#0c1712;
+  --pb-ink:#e9ecd9;
+  --pb-stamp:#e08a7d;
+  --pb-rule:#33503f;
+  --muted:#9db09f;
+  --pine:#8fd0b2;
+  --pine-2:#a8dcbf;
+  --brass:#d9b45c;
+  --brass-soft:#26331f;
+  --clay:#e08a7d;
+  --sage:#4f7460;
+  --shadow:0 1px 0 rgba(0,0,0,.5),0 14px 28px -18px rgba(0,0,0,.8);
+}
+
+/* desk surface: flat, formal — no drifting gradient blobs, no grain */
+body{background:var(--pb-desk)}
+body::before,body::after{display:none}
+::selection{background:var(--pb-cover);color:var(--pb-gold-soft)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:2px}
+.progress{background:linear-gradient(90deg,var(--pb-cover),var(--pb-gold));height:4px}
+
+/* ---- top bar: the cover's spine strip ---- */
+.topbar{
+  background:var(--pb-cover-deep);
+  border-bottom:3px double var(--pb-gold);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:10px 18px;
+}
+.brand{color:var(--pb-gold-soft);letter-spacing:.04em;text-transform:uppercase;font-size:19px}
+.brand em{color:var(--pb-gold);font-style:normal}
+.brand-mark{background:transparent;border:1.5px solid var(--pb-gold);border-radius:3px;
+  color:var(--pb-gold-soft);box-shadow:none}
+body.dark .brand-mark{background:transparent}
+.brand:hover .brand-mark{transform:none}
+.icon-btn{border-radius:3px;background:transparent;border:1.5px solid var(--pb-gold);
+  color:var(--pb-gold-soft);box-shadow:none}
+.icon-btn:hover{transform:none;background:rgba(217,180,92,.14)}
+
+/* ---- hero: the passbook cover itself ---- */
+.hero{
+  position:relative;text-align:center;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),
+    linear-gradient(160deg,#0e4a35 0%,var(--pb-cover) 45%,var(--pb-cover-deep) 100%);
+  border:1px solid var(--pb-cover-deep);
+  border-radius:6px 14px 14px 6px;      /* bound edge left, fore-edge right */
+  box-shadow:inset 0 0 0 6px var(--pb-cover),inset 0 0 0 7.5px rgba(217,180,92,.75),
+             inset 0 0 0 12px var(--pb-cover),inset 0 0 0 13px rgba(217,180,92,.4),
+             0 22px 36px -20px rgba(7,42,30,.65);
+  padding:44px 30px 36px;margin:14px 0 20px;
+  overflow:hidden;
+}
+.hero::before{ /* bound spine */
+  content:"";position:absolute;top:0;bottom:0;left:0;width:14px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08) 55%,rgba(0,0,0,.25));
+}
+.eyebrow{color:var(--pb-gold);letter-spacing:.34em;font-size:11px}
+.eyebrow::before,.eyebrow::after{content:"—";margin:0 10px;opacity:.7;letter-spacing:0}
+h1{
+  color:var(--pb-gold-soft);text-transform:uppercase;letter-spacing:.015em;
+  font-size:clamp(32px,7.4vw,56px);
+  text-shadow:0 1px 0 rgba(0,0,0,.65),0 -1px 0 rgba(255,244,200,.22); /* gold emboss */
+}
+h1 .hl{color:#fdf6dd;font-style:normal;white-space:normal}
+h1 .hl::after{height:3px;bottom:2px;border-radius:0;background:var(--pb-gold);opacity:.85}
+.sub{color:#d8e4d2;margin:0 auto;max-width:600px;font-size:16px}
+.presets{justify-content:center}
+.preset{
+  border-radius:3px;background:transparent;color:var(--pb-gold-soft);
+  border:1.5px dashed rgba(217,180,92,.65);box-shadow:none;
+  text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;padding:10px 15px;
+}
+.preset:hover{transform:none;background:rgba(217,180,92,.12)}
+.preset:active{transform:scale(.96)}
+.preset.active{background:var(--pb-gold);color:var(--pb-cover-deep);border:1.5px solid var(--pb-gold)}
+body.dark .preset.active{background:var(--pb-gold);color:var(--pb-cover-deep);border-color:var(--pb-gold)}
+.preset-note{color:#b9cbb4;font-size:12.5px;letter-spacing:.03em}
+
+/* ---- cards: perforated passbook pages ---- */
+.card{
+  background:var(--pb-page);
+  border:1px solid var(--pb-rule);
+  border-radius:3px 10px 10px 3px;
+  box-shadow:var(--shadow);
+  padding-left:34px; /* room for the perforation strip */
+}
+.card::after{ /* punched perforation holes down the bound edge */
+  content:"";position:absolute;top:0;bottom:0;left:0;width:20px;pointer-events:none;
+  border-right:1.5px dashed var(--pb-rule);
+  background-image:radial-gradient(circle at 10px 12px,var(--pb-desk) 4px,rgba(0,0,0,.14) 4.6px,transparent 5.4px);
+  background-size:20px 26px;background-repeat:repeat-y;
+}
+.card h2,.faq h2{
+  text-transform:uppercase;letter-spacing:.09em;font-size:20px;font-weight:700;
+  padding-bottom:8px;border-bottom:3px double var(--pb-rule);
+}
+.section-note{margin-top:10px}
+
+/* form fields: printed bank-form boxes, mono figures */
+.field-head label{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.mini-label{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.money-input,.text-input{
+  border-radius:2px;background:transparent;border:1.5px solid var(--pb-rule);
+  font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;
+}
+.money-input:focus-within,.text-input:focus{border-color:var(--pb-cover);transform:none;
+  box-shadow:inset 0 0 0 1px var(--pb-cover)}
+body.dark .money-input:focus-within,body.dark .text-input:focus{border-color:var(--pb-gold);
+  box-shadow:inset 0 0 0 1px var(--pb-gold)}
+.chips button{border-radius:2px;border-style:solid;font-family:ui-monospace,Consolas,monospace}
+.chips button:hover{transform:none;background:var(--brass-soft)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:0;
+  background:linear-gradient(90deg,var(--pine-2) var(--fill,50%),var(--line) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{width:20px;height:26px;margin-top:-11px;border-radius:3px;
+  background:var(--pb-cover);border:2px solid var(--pb-gold);box-shadow:0 2px 6px rgba(7,42,30,.4)}
+input[type=range]::-moz-range-track{height:4px;border-radius:0}
+input[type=range]::-moz-range-progress{height:4px;border-radius:0;background:var(--pine-2)}
+input[type=range]::-moz-range-thumb{width:16px;height:22px;border-radius:3px;
+  background:var(--pb-cover);border:2px solid var(--pb-gold)}
+.scale{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+
+/* ---- result page: the stamped EMI ---- */
+.result::before{display:none}
+.result::after{ /* round bank stamp, decorative */
+  content:"EMI PLANNER ★ VERIFIED ★";
+  position:absolute;top:16px;right:14px;width:92px;height:92px;pointer-events:none;
+  display:grid;place-items:center;text-align:center;padding:12px;
+  border:2.5px double var(--pb-stamp);border-radius:50%;
+  color:var(--pb-stamp);opacity:.55;transform:rotate(11deg);
+  font-size:10.5px;font-weight:800;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;
+}
+.result-label{letter-spacing:.26em;color:var(--muted)}
+.emi{
+  display:inline-block;max-width:100%;margin-top:10px;padding:8px 20px 10px;
+  font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;
+  font-weight:700;letter-spacing:-.01em;color:var(--pb-stamp);
+  border:3.5px double var(--pb-stamp);border-radius:4px;
+  transform:rotate(-1.3deg); /* stamped on, slightly askew */
+  text-shadow:0 0 1px currentColor;
+}
+body.dark .emi{color:var(--pb-stamp)}
+.emi-cur{color:inherit;opacity:.75}
+.payoff{margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.donut-principal{stroke:var(--pine-2)}
+.donut-interest{stroke:var(--pb-stamp)}
+.donut-center b{font-family:ui-monospace,Consolas,monospace;color:var(--pb-stamp)}
+.legend li{border-top:1px dotted var(--pb-rule)}
+.legend b{font-family:ui-monospace,Consolas,monospace}
+.dot{border-radius:1px}
+.insight,.verdict{
+  background:transparent;border:1.5px dashed var(--pb-rule);border-radius:3px;
+}
+.btn{border-radius:3px;text-transform:uppercase;letter-spacing:.07em;font-size:13.5px;
+  border:1.5px solid var(--pb-cover);box-shadow:none}
+.btn:hover{transform:none}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--pb-cover);color:var(--pb-gold-soft);border-color:var(--pb-cover);
+  box-shadow:inset 0 0 0 1px rgba(217,180,92,.55)}
+body.dark .btn.primary{background:#0e4a35;border-color:var(--pb-gold);color:var(--pb-gold-soft)}
+.btn.primary::after{display:none}
+.btn.ghost{background:transparent;color:var(--pine)}
+body.dark .btn.ghost{color:var(--pine)}
+
+/* prepayment / stats: printed statement boxes */
+.badge-save{background:transparent;color:var(--good);border:2.5px double var(--good);
+  border-radius:3px;transform:rotate(-1.5deg);box-shadow:none;
+  text-transform:uppercase;letter-spacing:.06em;font-size:12.5px}
+.stat{background:transparent;border:1.5px solid var(--pb-rule);border-radius:3px}
+.stat:hover{transform:none}
+.stat b{font-family:ui-monospace,Consolas,monospace;color:var(--pine)}
+.stat span{text-transform:uppercase;letter-spacing:.07em;font-size:11.5px}
+.bar-track{height:13px;border-radius:2px;background:transparent;border:1px solid var(--pb-rule)}
+.bar-fill{border-radius:0}
+.bar-fill.plain{background:repeating-linear-gradient(45deg,var(--pb-stamp) 0 6px,transparent 6px 9px),var(--pb-stamp)}
+.bar-fill.smart{background:var(--pine-2)}
+.afford{background:transparent;border:1.5px dashed var(--pb-rule);border-radius:3px}
+.afford-track{border-radius:2px}
+.afford-fill{border-radius:0}
+
+/* compare: two sanction-letter slips */
+.offer{background:transparent;border:1.5px solid var(--pb-rule);border-radius:3px}
+.offer:hover{transform:none}
+.offer.winner{border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
+.offer h3{text-transform:uppercase;letter-spacing:.08em;font-size:17px}
+.offer-emi{font-family:ui-monospace,Consolas,monospace}
+.offer li{border-top:1px dotted var(--pb-rule)}
+.offer li b{font-family:ui-monospace,Consolas,monospace}
+.vs{border-radius:3px;background:var(--pb-cover);color:var(--pb-gold-soft);
+  border:1.5px solid var(--pb-gold);font-style:normal;text-transform:uppercase;font-size:14px}
+
+/* schedule: passbook entries */
+.seg{background:transparent;border:1.5px solid var(--pb-rule);border-radius:3px;padding:3px}
+.seg-btn{border-radius:2px;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px}
+.seg-btn.active{background:var(--pb-cover);color:var(--pb-gold-soft)}
+body.dark .seg-btn.active{background:#0e4a35;color:var(--pb-gold-soft)}
+.balance-chart{border-bottom:2px solid var(--pb-cover)}
+.balance-chart .col{border-radius:1px 1px 0 0;
+  background:linear-gradient(180deg,var(--sage),var(--pine-2))}
+.chart-caption{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.table-wrap{border:1.5px solid var(--pb-rule);border-radius:3px}
+table{font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:13.5px}
+thead th{
+  background:var(--pb-cover);color:var(--pb-gold-soft);
+  letter-spacing:.1em;font-size:11.5px;padding:11px 14px;
+  border-right:1px solid rgba(217,180,92,.35);
+}
+tbody td{border-top:1px dotted var(--pb-rule);border-right:1px solid var(--pb-rule)}
+tbody td:last-child,thead th:last-child{border-right:0}
+tbody tr:nth-child(even){background:rgba(20,97,74,.055)}
+body.dark tbody tr:nth-child(even){background:rgba(168,220,191,.05)}
+tbody tr:hover{background:var(--brass-soft)}
+.mini-bar{border-radius:0;height:4px}
+.mini-bar i{border-radius:0}
+
+/* saved scenarios: pasted-in entry slips */
+.saved-item{background:transparent;border:1.5px solid var(--pb-rule);border-left:5px solid var(--pb-cover);
+  border-radius:3px}
+.saved-item .saved-emi{font-family:ui-monospace,Consolas,monospace;color:var(--pine)}
+.mini-btn{border-radius:2px;text-transform:uppercase;letter-spacing:.05em;font-size:12px;
+  border:1.5px solid var(--pb-rule);background:transparent}
+.mini-btn:hover{transform:none;background:var(--brass-soft)}
+.empty{border:1.5px dashed var(--pb-rule);border-radius:3px}
+.empty-icon{animation:none}
+
+/* faq + footer: printed notices */
+.faq details{border:1.5px solid var(--pb-rule);border-radius:3px;box-shadow:none;
+  background:var(--pb-page)}
+.faq summary::after{color:var(--pb-stamp)}
+footer{border-top:3px double var(--pb-rule);letter-spacing:.02em}
+footer a{color:var(--pine)}
+.toast{border-radius:3px;background:var(--pb-cover-deep);color:var(--pb-gold-soft);
+  border:1.5px solid var(--pb-gold);text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+
+@media(max-width:560px){
+  .hero{padding:36px 20px 30px}
+  .card{padding:22px 18px 22px 32px}
+  .result::after{width:76px;height:76px;font-size:9px;top:12px;right:10px}
+  .emi{font-size:clamp(36px,11vw,48px);padding:6px 14px 8px}
+  .bar-row{grid-template-columns:88px 1fr auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .emi,.badge-save,.result::after{transform:none}
+}
